@@ -1,46 +1,28 @@
-module.exports = function(RED) {
-
-    const axios = require("axios");
-
-    function SetTimer(config) {
-
-        RED.nodes.createNode(this, config);
-
-        var node = this;
-
-        node.cid = parseInt(config.cid,10);
-        node.X = config.X;
-        node.ip = config.ip;
-
-        node.on('input', async function(msg) {
-
-            const payload = {
-                code: "request",
-                cid: node.cid,
-                adr: "/timer[" + node.X + "]/interval/setdata",
-                data: {
-                    newvalue: msg.payload
-                }
-            };
-
-            const url = "http://" + node.ip;
-
-            try {
-
-                const response = await axios.post(url, payload);
-
-                msg.payload = response.data;
-                node.send(msg);
-
-            } catch(err) {
-
-                node.error("HTTP request error: " + err.message, msg);
-
-            }
-
-        });
-
+{
+  "name": "node-red-contrib-cmqeif",
+  "version": "1.0.0",
+  "description": "Node-RED nodes to manage data CMQEIF",
+  "keywords": [
+    "node-red",
+    "warp10",
+    "iot",
+    "timeseries",
+    "senx"
+  ],
+  "author": "Eric Daudrix",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.7"
+  },
+  "node-red": {
+    "nodes": {
+      "prepare4warp10": "prepare4warp10.js",
+      "warp10-post": "warp10-post.js",
+      "iolinkProcessData" : "iolinkProcessData.js",
+      "set-timer": "set-timer.js"
     }
-
-    RED.nodes.registerType("set-timer", SetTimer);
+  },
+  "engines": {
+    "node": ">=14"
+  }
 }
