@@ -1,0 +1,159 @@
+<script type="text/html" data-template-name="iolinkProcessData">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Nom</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+	
+	<div class="form-row">
+		<label for="node-input-X"><i class="fa fa-tag"></i> Port</label>
+		<select id="node-input-X">
+			<option value="1">X01</option>
+			<option value="2">X02</option>
+			<option value="3">X03</option>
+			<option value="4">X04</option>
+			<option value="5">X05</option>
+			<option value="6">X06</option>
+			<option value="7">X07</option>
+			<option value="8">X08</option>
+		</select>
+	</div>
+
+    <div class="form-row">
+        <label for="node-input-metrique"><i class="fa fa-tag"></i> Nom métrique</label>
+        <input type="text" id="node-input-metrique" placeholder="Métrique">
+    </div>
+	
+    <div class="form-row">
+		<label for="node-input-index"><i class="fa fa-tag"></i> Index data</label>
+		<select id="node-input-index">
+			<option value="0">word0</option>
+			<option value="1">word1</option>
+			<option value="2">word2</option>
+			<option value="3">word3</option>
+			<option value="4">word4</option>
+			<option value="5">word5</option>
+			<option value="6">word6</option>
+			<option value="7">word7</option>
+            <option value="8">word8</option>
+			<option value="9">word9</option>
+			<option value="10">word10</option>
+			<option value="11">word11</option>
+			<option value="12">word12</option>
+			<option value="13">word13</option>
+			<option value="14">word14</option>
+		</select>
+	</div>
+
+    <div class="form-row">
+		<label for="node-input-octet"><i class="fa fa-tag"></i> Data</label>
+		<select id="node-input-octet">
+			<option value="1">1 octet</option>
+			<option value="2">2 octets</option>
+			<option value="3">3 octets</option>
+			<option value="4">4 octets</option>
+
+		</select>
+	</div>
+
+	<div class="form-row">
+		<label for="node-input-convert"><i class="fa fa-tag"></i> Type </label>
+		<select id="node-input-convert">
+			<option value="1">hex</option>
+			<option value="2">dec</option>
+			<option value="3">float32</option>
+		</select>
+	</div>
+	
+
+    <div class="form-row">
+        <label for="node-input-scale"><i class="fa fa-tag"></i> Scale</label>
+        <input type="text" id="node-input-scale" placeholder="Name">
+    </div>
+
+	<div class="form-row">
+		<label for="node-input-warp10">
+			<i class="fa fa-database"></i> Prepare for Warp10
+		</label>
+		<input type="checkbox" id="node-input-warp10">
+	</div>
+
+	<div id="warp10-options">
+
+		<div class="form-row">
+			<label for="node-input-unite">Unité</label>
+			<input type="text" id="node-input-unite">
+		</div>
+
+		<div class="form-row">
+			<label for="node-input-bat">Bat</label>
+			<input type="text" id="node-input-bat">
+		</div>
+
+		<div class="form-row">
+			<label for="node-input-salle">Salle</label>
+			<input type="text" id="node-input-salle">
+		</div>
+
+		<div class="form-row">
+			<label for="node-input-lycee">Lycee</label>
+			<input type="text" id="node-input-lycee">
+		</div>
+
+		<div class="form-row">
+			<label for="node-input-retention">Retention</label>
+			<input type="text" id="node-input-retention">
+		</div>
+
+	</div>
+
+	
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType('iolinkProcessData',{
+        category: 'CMQEIF',
+        color: '#ffb733',
+        defaults: {
+            X: {value: "1", required:true},
+            scale: {value: 1.0, type:"number"},
+            convert: {value: "2", required:true},
+			octet: {value: "2", required:true},
+			index: {value: "0", required:true},
+            metrique: {value:"Métrique"},
+			warp10: {value:false},
+			unite: {value:"nc"},
+			bat: {value:"nc"},
+			salle: {value:"nc"},
+			lycee: {value:"", required:true},
+			retention: {value:"72h"}
+        },
+        inputs:1,
+        outputs:1,
+        icon: "function.png",
+
+		oneditprepare: function() {
+
+			function toggleWarp10() {
+
+				if ($("#node-input-warp10").is(":checked")) {
+					$("#warp10-options").show();
+				} else {
+					$("#warp10-options").hide();
+				}
+
+			}
+
+			$("#node-input-warp10").on("change", toggleWarp10);
+
+			toggleWarp10();
+		},
+
+        label: function() {
+            return this.name||("Master IoLink ProcessData X0" + this.X +" Word"+ this.index);
+        }
+    });
+</script>
+
+<script type="text/html" data-help-name="iolinkProcessData">
+    <p>Node that parse process data mqtt from Master Io-link IFM</p>
+</script>

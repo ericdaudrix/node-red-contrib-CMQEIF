@@ -1,0 +1,51 @@
+
+
+<script type="text/html" data-template-name="set-timer">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Nom</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+	
+    <div class="form-row">
+    <label for="node-input-ip"><i class="fa fa-globe"></i> Master IP</label>
+    <input type="text" id="node-input-ip" placeholder="192.168.0.10">
+    </div>
+
+	<div class="form-row">
+		<label for="node-input-X"><i class="fa fa-tag"></i> Select Timer</label>
+		<select id="node-input-X">
+			<option value="1">Timer 1</option>
+			<option value="2">Timer 2</option>
+		</select>
+	</div>
+	
+	<div class="form-row">
+        <label for="node-input-cid"><i class="fa fa-tag"></i> cid</label>
+        <input type="text" id="node-input-cid" placeholder="1234">
+    </div>
+	
+	
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType('set-timer',{
+        category: 'CMQEIF',
+        color: '#ffb733',
+        defaults: {
+		name: {value:""},
+		cid: {value:"1234"},
+		X: {value: "1", required:true},
+        ip: {value:"192.168.0.10", required:true}
+        },
+        inputs:1,
+        outputs:1,
+        icon: "function.png",
+        label: function() {
+            return this.name||("Set Timer " + this.X);
+        }
+    });
+</script>
+
+<script type="text/html" data-help-name="set-timer">
+    <p>A simple node that create json object for send to Master IOLINK MQTT IFM</p>
+</script>

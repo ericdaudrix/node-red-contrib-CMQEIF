@@ -1,0 +1,77 @@
+<script type="text/javascript">
+RED.nodes.registerType('warp10-post',{
+    category: 'CMQEIF',
+    color: '#C0DEED',
+    defaults: {
+        name: {value:""},
+        url: {value:"", required:true},
+        token: {value:"", required:true},
+        bufferSize: {value:10, required:true, validate:RED.validators.number()},
+        flushInterval: {value:10, required:true, validate:RED.validators.number()}
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "arrow-in.png",
+    label: function() {
+        return this.name || "warp10-post";
+    }
+});
+</script>
+
+<script type="text/html" data-template-name="warp10-post">
+
+<div class="form-row">
+<label for="node-input-name">
+<i class="fa fa-tag"></i> Name
+</label>
+<input type="text" id="node-input-name">
+</div>
+
+<div class="form-row">
+<label for="node-input-url">
+<i class="fa fa-globe"></i> URL
+</label>
+<input type="text" id="node-input-url" placeholder="https://warp10/api/v0/update">
+</div>
+
+<div class="form-row">
+<label for="node-input-token">
+<i class="fa fa-key"></i> X-Warp10-Token
+</label>
+<input type="text" id="node-input-token">
+</div>
+
+<div class="form-row">
+<label for="node-input-bufferSize">
+<i class="fa fa-database"></i> Buffer Size
+</label>
+<input type="number" id="node-input-bufferSize">
+</div>
+
+<div class="form-row">
+<label for="node-input-flushInterval">
+<i class="fa fa-clock-o"></i> Flush Interval (s)
+</label>
+<input type="number" id="node-input-flushInterval">
+</div>
+
+</script>
+
+<script type="text/html" data-help-name="warp10-post">
+
+<p>Node permettant d'envoyer des données vers Warp10 avec un buffer.</p>
+
+<h3>Paramètres</h3>
+
+<ul>
+<li><b>URL</b> : endpoint Warp10</li>
+<li><b>X-Warp10-Token</b> : token d'écriture</li>
+<li><b>Buffer Size</b> : nombre de lignes avant envoi</li>
+<li><b>Flush Interval</b> : envoi automatique si le buffer n'est pas plein</li>
+</ul>
+
+<h3>Entrée</h3>
+
+<p><code>msg.payload</code> doit contenir une ligne Warp10.</p>
+
+</script>
