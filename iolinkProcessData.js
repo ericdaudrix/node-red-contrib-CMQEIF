@@ -10,11 +10,6 @@ module.exports = function(RED) {
 		const convert = config.convert;
 		const scale = config.scale;
         const metrique = config.metrique;
-		const warp10 = config.warp10;
-		const unite = config.unite;
-		const bat = config.bat;
-		const salle= config.salle;
-		const lycee= config.lycee;
 		const retention = config.retention;
 
         node.on('input', function(msg) {
@@ -54,16 +49,6 @@ module.exports = function(RED) {
                 shape:"dot",
                 text:metrique+" → "+pdin
             });
-
-			if (warp10 == true) {
-				const timestamp = Date.now() * 1000;
-            	const labels = `unite=${unite},bat=${bat},salle=${salle},lycee=${lycee}`;
-            	const attributes = `retention=${retention}`;
-
-            msg.payload = `${timestamp}// ${metrique}{${labels}}{${attributes}} ${pdin}`;
-
-			}
-
 
 			node.send(msg);
         			

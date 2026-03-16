@@ -5,11 +5,11 @@ RED.nodes.registerType('prepare4warp10',{
     defaults: {
         name: {value:""},
         metric: {value:"", required:true},
-        unite: {value:""},
-        bat: {value:""},
-        salle: {value:""},
-        lycee: {value:""},
-        retention: {value:"72h"}
+        unite: {value:"", required:true},
+        bat: {value:"nc", required:true},
+        salle: {value:"nc", required:true},
+        lycee: {value:"", required:true},
+        retention: {value:"24h"}
     },
     inputs:1,
     outputs:1,
